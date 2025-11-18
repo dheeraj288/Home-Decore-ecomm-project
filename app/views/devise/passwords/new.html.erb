@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{ sidebarOpen: false, searchQuery: '' }">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forgot Your Password? | Decorniv.com</title>
+
+  <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+  <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
+</head>
+
+<body class="bg-cover bg-center bg-fixed bg-no-repeat text-white font-sans relative overflow-x-hidden" style="background-image: url(<%= asset_path 'decor1.jpg' %>);">
+  <!-- Gradient Overlay -->
+  <div class="absolute inset-0 bg-gradient-to-br from-teal-400 via-indigo-500 to-blue-500 opacity-30 mix-blend-overlay animate-gradient-x"></div>
+
+  <!-- Navbar -->
+  <%= render 'shared/navbar' %>
+
+  <div class="flex justify-center items-center min-h-screen">
+    <!-- Transparent Glass Effect Form -->
+    <div class="bg-white bg-opacity-90 backdrop-blur-md rounded-lg p-8 shadow-xl max-w-md w-full">
+      <h2 class="text-4xl font-bold text-teal-400 text-center mb-6">Forgot your password?</h2>
+
+      <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
+        <!-- Render error messages -->
+        <%= render "devise/shared/error_messages", resource: resource %>
+
+        <!-- Email Field -->
+        <div class="mb-6">
+          <%= f.label :email, class: "text-lg" %>
+          <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "w-full p-4 mt-2 bg-opacity-10 border border-teal-400 rounded-md text-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-400 transition duration-300" %>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="mt-6">
+          <%= f.submit "Send me reset password instructions", class: "w-full py-3 bg-gradient-to-r from-teal-400 to-indigo-500 text-white font-semibold rounded-md shadow-lg transform transition duration-200 hover:scale-105 hover:shadow-xl cursor-pointer" %>
+        </div>
+      <% end %>
+
+      <!-- Back to Login Link -->
+      <div class="mt-4 text-center">
+        <%= link_to "Remember your password? Log in", new_user_session_path, class: "text-teal-400 hover:text-teal-300" %>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    /* Custom animation for gradient */
+    @keyframes gradient-x {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 100% 100%; }
+    }
+  </style>
+
+</body>
+</html>
